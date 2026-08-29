@@ -1,0 +1,241 @@
+/* ===== 聊天主界面布局 ===== */
+
+.app {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+/* 主聊天区域（侧边栏右侧） */
+.app__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 背景装饰光晕（浅色模式 - 极淡中性晕染） */
+.app::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 55%;
+  height: 55%;
+  background: radial-gradient(circle, rgba(161, 161, 161, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.app::after {
+  content: "";
+  position: absolute;
+  bottom: -15%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(161, 161, 161, 0.035) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* 深色模式光晕（绿色 - 对应 #2adb5c） */
+[data-theme="dark"] .app::before {
+  background: radial-gradient(circle, rgba(42, 219, 92, 0.03) 0%, transparent 70%);
+}
+[data-theme="dark"] .app::after {
+  background: radial-gradient(circle, rgba(42, 219, 92, 0.02) 0%, transparent 70%);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .app::before {
+    background: radial-gradient(circle, rgba(42, 219, 92, 0.03) 0%, transparent 70%);
+  }
+  [data-theme="system"] .app::after {
+    background: radial-gradient(circle, rgba(42, 219, 92, 0.02) 0%, transparent 70%);
+  }
+}
+
+/* 顶栏 */
+.app__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 71px;
+  padding: 0 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.app__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.app__subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* 设置按钮（顶栏右侧） */
+.app__settings-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.app__settings-btn:hover {
+  background: var(--bubble-user);
+  transform: scale(1.08);
+}
+
+.app__settings-btn:active {
+  transform: scale(0.92);
+}
+
+/* 消息列表区域 */
+.app__messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 消息区域拖拽激活状态 */
+.app__messages--dragging {
+  outline: 2px dashed var(--accent, #2adb5c);
+  outline-offset: -6px;
+  border-radius: var(--radius-md);
+}
+
+/* 消息区域拖拽提示遮罩 */
+.app__messages-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  animation: drop-overlay-in 0.15s ease;
+}
+
+.app__messages-drop-icon {
+  font-size: 40px;
+  animation: drop-icon-bounce 0.8s infinite ease-in-out;
+}
+
+.app__messages-drop-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+@keyframes drop-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drop-icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 空状态 */
+.app__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.8;
+}
+
+.app__empty-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.app__empty-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.app__empty-hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 打字指示器 */
+.app__typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  margin-left: 46px;
+  background: var(--bubble-assistant);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+  box-shadow: 0 2px 12px var(--glass-shadow);
+}
+
+.app__typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.app__typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.app__typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

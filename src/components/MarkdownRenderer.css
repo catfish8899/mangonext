@@ -1,0 +1,236 @@
+/* ===== Markdown 渲染器样式 ===== */
+
+.md-renderer {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 紧凑模式（多回答面板） */
+.md-renderer--compact {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ===== 段落与标题 ===== */
+
+.md-renderer p {
+  margin: 0 0 0.6em;
+}
+
+.md-renderer p:last-child {
+  margin-bottom: 0;
+}
+
+.md-renderer h1,
+.md-renderer h2,
+.md-renderer h3,
+.md-renderer h4,
+.md-renderer h5,
+.md-renderer h6 {
+  margin: 1em 0 0.5em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.md-renderer h1:first-child,
+.md-renderer h2:first-child,
+.md-renderer h3:first-child {
+  margin-top: 0;
+}
+
+.md-renderer h1 { font-size: 1.4em; }
+.md-renderer h2 { font-size: 1.25em; }
+.md-renderer h3 { font-size: 1.1em; }
+.md-renderer h4 { font-size: 1em; }
+
+/* ===== 列表 ===== */
+
+.md-renderer ul,
+.md-renderer ol {
+  margin: 0.4em 0;
+  padding-left: 1.5em;
+}
+
+.md-renderer li {
+  margin: 0.2em 0;
+}
+
+.md-renderer li > ul,
+.md-renderer li > ol {
+  margin: 0.1em 0;
+}
+
+/* ===== 引用块 ===== */
+
+.md-renderer blockquote {
+  margin: 0.6em 0;
+  padding: 0.4em 1em;
+  border-left: 3px solid var(--accent);
+  background: var(--glass-bg);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.md-renderer blockquote p {
+  margin: 0.2em 0;
+}
+
+/* ===== 行内代码 ===== */
+
+.md-inline-code {
+  padding: 0.15em 0.4em;
+  font-size: 0.88em;
+  font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
+/* ===== 代码块 ===== */
+
+.md-code-block {
+  margin: 0.6em 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+}
+
+/* 代码块头部 */
+.md-code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.md-code-block__lang {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.md-code-block__copy {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.md-code-block__copy:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--bubble-user);
+}
+
+/* 代码块内容区 */
+.md-code-block pre,
+.md-code-block div {
+  margin: 0 !important;
+}
+
+.md-code-block code {
+  font-family: "Cascadia Code", "Fira Code", "Consolas", monospace !important;
+}
+
+/* 代码块内滚动 */
+.md-code-block > div:last-child {
+  overflow-x: auto;
+  padding: 12px !important;
+}
+
+/* ===== 表格 ===== */
+
+.md-renderer table {
+  width: 100%;
+  margin: 0.6em 0;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.md-renderer th,
+.md-renderer td {
+  padding: 8px 12px;
+  border: 1px solid var(--glass-border);
+  text-align: left;
+}
+
+.md-renderer th {
+  background: var(--glass-bg);
+  font-weight: 600;
+}
+
+.md-renderer tr:nth-child(even) td {
+  background: var(--bubble-user);
+}
+
+/* ===== 链接 ===== */
+
+.md-link {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+.md-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ===== 分割线 ===== */
+
+.md-renderer hr {
+  margin: 1em 0;
+  border: none;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ===== 图片 ===== */
+
+.md-renderer img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* ===== 删除线（GFM） ===== */
+
+.md-renderer del {
+  color: var(--text-secondary);
+}
+
+/* ===== 任务列表（GFM） ===== */
+
+.md-renderer input[type="checkbox"] {
+  margin-right: 6px;
+}
+
+/* ===== KaTeX 数学公式 ===== */
+
+.md-renderer .katex {
+  font-size: 1.05em;
+  color: var(--text-primary);
+}
+
+.md-renderer .katex-display {
+  margin: 0.6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}

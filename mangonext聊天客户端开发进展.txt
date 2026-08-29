@@ -1,0 +1,116 @@
+================================================================================
+                  mangonext 聊天客户端开发进展
+================================================================================
+更新时间：2026-07-28
+
+================================================================================
+一、当前文件树
+================================================================================
+
+mangonext/
+├── .gitignore                          ← 全栈忽略规则（Node/Rust/Python/Windows）
+├── .vscode/
+│   └── extensions.json
+├── index.html                          ← Vite 入口 HTML（zh-CN、data-theme 主题属性）
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── vite.config.ts                      ← Vite 构建配置
+├── README.md
+├── mangonext聊天客户端开发指导文件.txt   ← 宏观开发指导
+├── mangonext聊天客户端开发进展.txt       ← 本文件
+│
+├── public/
+│   ├── tauri.svg
+│   └── vite.svg
+│
+├── src/                                ← 前端源码（React + TypeScript）
+│   ├── main.tsx                        ← 应用入口（引入全局样式）
+│   ├── index.css                       ← 全局样式（CSS 变量主题、毛玻璃基础、滚动条）
+│   ├── App.tsx                         ← 主界面（侧边栏 + 多对话状态管理 + Ollama/云端模型状态 + 流式对话 + 多模态附件传递 + 消息区域文件拖拽 + 持久化集成 + MCP/Tavily/Exa/Firecrawl/MinerU/Playwright 状态管理与发送逻辑 + 聊天区）
+│   ├── App.css                         ← 主界面布局样式（水平分栏、光晕背景、打字动画）
+│   ├── vite-env.d.ts
+│   ├── assets/
+│   │   └── react.svg
+│   ├── utils/
+│   │   ├── ollama.ts                   ← Ollama API 工具（状态检测、模型列表获取、流式对话、多模态 images 字段、超时处理）
+│   │   ├── openai.ts                   ← OpenAI 兼容云端模型工具（流式对话、多模态 content parts、连接测试、供应商类型定义）
+│   │   ├── tavily.ts                   ← Tavily 网络搜索工具（API 搜索调用、服务状态检测、搜索结果格式化为提示词）
+│   │   ├── exa.ts                      ← Exa MCP 网络搜索工具（MCP JSON-RPC 协议调用、web_search_exa 工具、服务状态检测、搜索结果格式化）
+│   │   ├── firecrawl.ts                ← Firecrawl MCP 网络搜索工具（MCP JSON-RPC 协议调用、firecrawl_search 工具、免费层无需密钥、服务状态检测、搜索结果格式化）
+│   │   ├── mineru.ts                   ← MinerU MCP 文档解析工具（MCP JSON-RPC 协议连接检测、Agent 轻量解析 API 文件上传、异步轮询解析状态、Markdown 结果获取、服务状态检测）
+│   │   ├── playwright.ts                ← Playwright MCP 浏览器自动化工具（Tauri IPC 进程管理、MCP JSON-RPC stdio 通信、有头浏览器操作、多轮浏览器操作框架、AI 自主构建操作指令）
+│   │   └── persistence.ts              ← 数据持久化工具层（Tauri IPC 封装：对话/资产/设置/角色/云端模型/MCP配置的保存与加载）
+│   └── components/
+│       ├── ChatMessage.tsx             ← 消息气泡组件（用户/AI 头像、时间戳、多回答面板渲染、多模态附件展示、Tavily/Exa/Firecrawl/MinerU/Playwright 使用标记、助手消息 Markdown 渲染）
+│       ├── ChatMessage.css             ← 气泡样式（毛玻璃、圆角、入场动画、多面板宽度适配、附件缩略图/播放器/卡片、Tavily/Exa/Firecrawl/MinerU/Playwright 标记）
+│       ├── MultiResponse.tsx           ← 多模型并排回答面板组件（1~3 列网格布局、状态标签、流式内容、Markdown 渲染）
+│       ├── MultiResponse.css           ← 多回答面板样式（网格布局、毛玻璃卡片、加载动画）
+│       ├── MarkdownRenderer.tsx        ← Markdown 渲染组件（GFM 语法支持、Prism 彩色代码块高亮、语言标签、复制按钮、明暗主题自适应）
+│       ├── MarkdownRenderer.css        ← Markdown 渲染样式（标题/列表/引用/表格/行内代码/代码块/链接/分割线）
+│       ├── ChatInput.tsx               ← 输入区组件（多模型槽位选择器 + 本地/云端模型分组下拉 + 角色选择 + 文件选择/拖拽/粘贴 + 附件预览 + Tavily/Exa/Firecrawl 网络搜索开关 + MinerU 文档解析开关 + Playwright 浏览器操作开关 + 自动增高 + Enter 发送）
+│       ├── ChatInput.css               ← 输入区样式（模型槽位、角色下拉框、添加/移除按钮、毛玻璃容器、附件预览卡片、拖拽遮罩、Tavily/Exa/Firecrawl/MinerU/Playwright 开关按钮）
+│       ├── Sidebar.tsx                 ← 侧边栏对话管理（新增对话/新增 Agent 画布/选择/删除/拖拽排序、图标区分 chat/agent）
+│       ├── Sidebar.css                 ← 侧边栏样式（毛玻璃、对话列表、悬停删除、Agent 按钮）
+│       ├── AgentCanvas.tsx             ← Agent 画布组件（基于 ReactFlow 的空画布、节点/边状态管理预留、空画布提示）
+│       ├── AgentCanvas.css             ← Agent 画布样式（ReactFlow 主题适配、毛玻璃控件、MiniMap、空状态提示）
+│       ├── SettingsPanel.tsx           ← 设置面板（主题切换 + Ollama 状态/模型列表 + 云端模型 CRUD + 角色设定 CRUD + MCP 工具管理：Tavily/Exa/Firecrawl/MinerU/Playwright）
+│       └── SettingsPanel.css           ← 设置面板样式（毛玻璃遮罩、主题卡片、Ollama 状态卡片、云端模型表单/列表、角色管理表单/列表、MCP 工具卡片/开关）
+│
+└── src-tauri/                          ← Tauri 2 Rust 后端
+    ├── .gitignore
+    ├── build.rs
+    ├── Cargo.toml
+    ├── Cargo.lock
+    ├── tauri.conf.json                 ← Tauri 核心配置
+    ├── capabilities/
+    │   └── default.json                ← 权限声明
+    ├── gen/schemas/                    ← 自动生成（已 gitignore）
+    ├── icons/                          ← 应用图标（各尺寸）
+    ├── src/
+    │   ├── main.rs                     ← Rust 入口
+    │   └── lib.rs                      ← Tauri 命令注册 + 数据持久化层（对话/资产/设置/角色/云端模型/MCP配置的文件 IO）+ Playwright MCP 进程管理（启动/通信/停止/状态检测）
+    └── target/                         ← 编译产物（已 gitignore）
+
+================================================================================
+二、当前开发进展
+================================================================================
+
+【已完成】
+  ✓ 编写《mangonext聊天客户端开发指导文件.txt》（功能概述 + 架构指导）
+  ✓ 初始化 Tauri 2 项目（React + TypeScript + Vite 模板）
+  ✓ npm 依赖安装完成（含 esbuild 脚本授权）
+  ✓ 编写全栈 .gitignore（覆盖 Node/Rust/Python/Windows/运行时数据/密钥）
+  ✓ 极简毛玻璃聊天框界面（CSS 变量主题系统、浅色/深色/跟随系统）
+  ✓ 消息气泡组件（用户/AI 区分、圆角毛玻璃、入场动画、时间戳）
+  ✓ 输入区组件（自动增高文本框、Enter 发送、Shift+Enter 换行、圆形发送按钮）
+  ✓ 聊天主界面布局（顶栏、消息列表、空状态提示、打字指示器、模拟回复）
+  ✓ 侧边栏对话管理（新增对话、选择切换、删除对话、自动命名、毛玻璃风格、折叠/展开）
+  ✓ 修复布局 Bug（清除残留模板样式冲突、滚动跳动改为容器内 scrollTop）
+  ✓ 设置面板（全屏毛玻璃覆盖、侧边栏导航、主题切换：浅色/深色/跟随系统、大尺寸面板）
+  ✓ Ollama 本地模型适配（在线状态检测、模型列表获取、对话框模型选择、异常降级处理）
+  ✓ Ollama 流式对话打通（调用 /api/chat 流式接口、实时渲染回复、错误降级提示）
+  ✓ 多模型并行调用与多回答面板（同问题最多选 3 个模型并行调用、横向并排展示回答、独立状态/错误处理）
+  ✓ 角色设定管理（设置面板「角色」标签页：新增/编辑/删除角色、重名校验、聊天框每个模型槽位可选角色、流式对话注入系统提示词）
+  ✓ OpenAI 兼容云端模型适配（设置面板「云端模型」标签页：供应商 CRUD + 重名校验 + 同供应商多模型管理、连接测试、聊天框按「供应商/模型名」分组展示、流式对话支持、回答面板显示友好名称）
+  ✓ 多模态文件附件支持（输入区文件选择/拖拽/粘贴、附件预览区、消息气泡内图片缩略图/音频播放器/文档卡片展示、Ollama images 字段传递、OpenAI 兼容接口多模态 content parts 支持）
+  ✓ 数据持久化（Rust 层文件 IO 命令、对话 JSON 存储、多模态资产二进制持久化、删除对话实时清理文件、设置/角色/云端模型配置持久化、启动自动加载、防抖自动保存、资产与 JSON 分离存储（JSON 仅存附件元数据引用，二进制文件独立存储于 assets/ 目录，加载时自动回填 dataUrl，旧内嵌数据自动迁移））
+  ✓ MCP 工具集成——Tavily 网络搜索（设置面板「MCP 工具」标签页：启用/禁用开关 + API 密钥配置 + 手动检测服务状态、对话框输入区 Tavily 开关按钮、发送时判定并调用 Tavily Search API 将搜索结果提示词附加在用户消息后、旧消息仅显示“已使用 Tavily 网络搜索”标记不显示附加内容、MCP 配置独立持久化）
+  ✓ MCP 工具集成——Exa 网络搜索（基于 MCP JSON-RPC 协议连接 Exa 远程服务器 https://mcp.exa.ai/mcp、设置面板 Exa 启用/禁用开关 + API 密钥配置 + 服务状态检测、对话框每槽位独立 Exa 开关按钮、多轮搜索框架复用（Tavily 优先/Exa 备选）、旧消息显示“已使用 Exa 网络搜索”绿色标记、MCP 配置统一持久化）
+  ✓ MCP 工具集成——Firecrawl 网络搜索（基于 MCP JSON-RPC 协议连接 Firecrawl 远程服务器 https://mcp.firecrawl.dev/v2/mcp、免费层无需 API 密钥、设置面板 Firecrawl 启用/禁用开关 + 可选 API 密钥配置 + 服务状态检测、对话框每槽位独立 Firecrawl 开关按钮（🔥）、多轮搜索框架复用（Tavily > Exa > Firecrawl 优先级）、三槽位互斥逻辑、旧消息显示“已使用 Firecrawl 网络搜索”橙色标记、MCP 配置统一持久化）
+  ✓ Markdown 格式解析与代码块高亮（react-markdown + remark-gfm 支持 GFM 语法、react-syntax-highlighter Prism 彩色代码块、代码块语言标签 + 一键复制按钮、明暗主题自动切换高亮配色、助手消息与多回答面板统一 Markdown 渲染）
+  ✓ MCP 工具集成——MinerU 文档解析（基于 MCP JSON-RPC 协议连接 MinerU 远程服务器 https://mcp.mineru.net/mcp、Agent 轻量解析 API 文件上传模式、异步轮询解析状态、设置面板 MinerU 启用/禁用开关 + 可选 API 令牌配置 + 服务状态检测、对话框每槽位独立 MinerU 文档解析开关按钮（📄）、发送时自动解析文档附件并将 Markdown 结果注入对话上下文、旧消息显示“已使用 MinerU 文档解析”蓝色标记、MCP 配置统一持久化）
+  ✓ MCP 工具集成——Playwright 浏览器自动化（基于 MCP JSON-RPC 协议通过 Tauri Rust 层管理本地 @playwright/mcp 进程、有头浏览器模式（可见窗口）、设置面板 Playwright 启用/禁用开关 + 服务状态检测、对话框每槽位独立 Playwright 浏览器操作开关按钮（🎭）、多轮浏览器操作框架（AI 自主构建操作指令、最多 10 轮、支持导航/点击/输入/截图/快照等 16 种工具）、旧消息显示“已使用 Playwright 浏览器操作”紫色标记、MCP 配置统一持久化）
+  ✓ 聊天框选择状态持久化（模型选择/角色选择/Tavily/Exa/Firecrawl/MinerU/Playwright 槽位开关状态纳入 app_settings.json、启动时自动恢复（校验模型/供应商/MCP 是否仍存在，不存在则回退默认）、防抖 800ms 自动保存、Ollama 离线时保留云端模型选择）
+  ✓ 消息区域文件拖拽（支持将文件直接拖入对话气泡区域添加为附件、拖拽时显示毛玻璃過罩提示、仅对话区域有效其他区域无效、拖入文件自动进入输入区附件预览）
+  ✓ Agent 模式空画布（基于 @xyflow/react ReactFlow、侧边栏新增 Agent 画布按钮（🧩）、对话类型区分 chat/agent、Agent 画布与普通对话同样持久化与删除、主区域根据对话类型切换聊天/画布、暂不自动命名标题）
+
+【待开发】
+  □ Agent 模式节点逻辑（自定义节点类型、拖拽添加节点、节点执行逻辑）
+  □ 角色设定扩展（思考模式/深度控制）
+  □ Python Sidecar 搭建（模型调用层、MCP 工具层）
+
+================================================================================
+                              — 文件结束 —
+================================================================================

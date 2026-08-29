@@ -1,0 +1,128 @@
+/* ===== 多模型并排回答面板样式 ===== */
+
+.multi-response {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 0;
+  animation: msg-fade-in 0.25s ease-out;
+}
+
+/* 列数布局 */
+.multi-response--cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.multi-response--cols-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.multi-response--cols-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* 单个面板 */
+.multi-response__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--bubble-ai-radius);
+  background: var(--bubble-assistant);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+  overflow: hidden;
+}
+
+/* 面板头部 */
+.multi-response__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+.multi-response__model-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}
+
+/* 状态标签 */
+.multi-response__status {
+  font-size: 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.multi-response__status--loading {
+  color: var(--accent);
+  background: var(--bubble-user);
+}
+
+.multi-response__status--done {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.multi-response__status--error {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* 面板内容区 */
+.multi-response__content {
+  flex: 1;
+  padding: 10px 12px;
+  overflow-y: auto;
+  max-height: 320px;
+  min-height: 48px;
+}
+
+.multi-response__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.multi-response__error-text {
+  margin: 0;
+  font-size: 13px;
+  color: #ef4444;
+}
+
+/* 加载动画 */
+.multi-response__loading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.multi-response__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.multi-response__dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.multi-response__dot:nth-child(3) {
+  animation-delay: 0.3s;
+}

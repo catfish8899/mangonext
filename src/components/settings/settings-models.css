@@ -1,0 +1,234 @@
+/* ===== Ollama 模型管理区域 ===== */
+
+/* 状态卡片 */
+.ollama-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 20px;
+}
+
+.ollama-status-card__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ollama-status-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ollama-status-card__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ollama-status-card__text {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 状态圆点 */
+.ollama-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ollama-status-dot--online {
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+}
+
+.ollama-status-dot--offline {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+}
+
+.ollama-status-dot--checking {
+  background: #f59e0b;
+  animation: ollama-pulse 1s ease-in-out infinite;
+}
+
+@keyframes ollama-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 刷新按钮 */
+.ollama-refresh-btn {
+  padding: 7px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.ollama-refresh-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--bubble-user);
+}
+
+.ollama-refresh-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.ollama-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 模型列表区域 */
+.ollama-models-section {
+  margin-top: 4px;
+}
+
+.ollama-models-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.ollama-models-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 模型列表 */
+.ollama-model-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ollama-model-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ollama-model-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+.ollama-model-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ollama-model-item__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}
+
+.ollama-model-item__meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.ollama-model-item__badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--bubble-user);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 空模型提示 */
+.ollama-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--glass-border);
+  background: var(--input-bg);
+}
+
+.ollama-empty__icon {
+  font-size: 32px;
+}
+
+.ollama-empty__text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ollama-empty__hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ollama-empty__hint code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bubble-user);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-size: 11px;
+}
+
+/* 离线提示 */
+.ollama-offline-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.ollama-offline-hint__icon {
+  font-size: 28px;
+}
+
+.ollama-offline-hint__text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ollama-offline-hint__sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}

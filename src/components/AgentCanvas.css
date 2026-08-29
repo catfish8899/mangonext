@@ -1,0 +1,229 @@
+/* ===== Agent 画布区域 ===== */
+
+.agent-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-canvas__flow {
+  width: 100%;
+  height: 100%;
+}
+
+/* ReactFlow 背景适配主题 */
+.agent-canvas .react-flow__background {
+  background: var(--bg-primary);
+}
+
+/* ===== 左上角撤销/重做按钮 ===== */
+
+.agent-canvas__history {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 10;
+  padding: 4px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+}
+
+.agent-canvas__history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.agent-canvas__history-btn:hover:not(:disabled) {
+  background: var(--bubble-user);
+}
+
+.agent-canvas__history-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.agent-canvas__history-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* 控制面板毛玻璃风格 */
+.agent-canvas .react-flow__controls {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+}
+
+.agent-canvas .react-flow__controls-button {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  width: 28px;
+  height: 28px;
+}
+
+.agent-canvas .react-flow__controls-button:hover {
+  background: var(--bubble-user);
+}
+
+.agent-canvas .react-flow__controls-button svg {
+  fill: var(--text-secondary);
+}
+
+/* MiniMap 毛玻璃风格（浅色/深色跟随主题） */
+.agent-canvas .react-flow__minimap {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+  background: var(--bg-primary) !important;
+}
+
+.agent-canvas .react-flow__minimap svg {
+  background: var(--bg-primary);
+}
+
+/* 空画布居中提示 */
+.agent-canvas__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.agent-canvas__empty-icon {
+  font-size: 48px;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+.agent-canvas__empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+.agent-canvas__empty-hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ===== 底部节点菜单栏（毛玻璃） ===== */
+
+.agent-canvas__menu {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px var(--glass-shadow);
+  z-index: 10;
+}
+
+.agent-canvas__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-primary);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.agent-canvas__menu-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--glass-shadow);
+  background: var(--bubble-user);
+}
+
+.agent-canvas__menu-item:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.agent-canvas__menu-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.agent-canvas__menu-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ===== 自定义节点样式 ===== */
+
+.agent-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+  min-width: 100px;
+  transition: box-shadow 0.15s;
+}
+
+.agent-node:hover {
+  box-shadow: 0 4px 20px var(--glass-shadow);
+}
+
+.agent-node--role {
+  border-left: 3px solid #7c5cfc;
+}
+
+.agent-node--user {
+  border-left: 3px solid #3b9eff;
+}
+
+.agent-node__icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.agent-node__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}

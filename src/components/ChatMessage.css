@@ -1,0 +1,303 @@
+/* ===== 消息气泡样式 ===== */
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  animation: msg-fade-in 0.25s ease-out;
+}
+
+@keyframes msg-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 用户消息靠右，头像靠下与右下角倒角呼应 */
+.chat-message--user {
+  flex-direction: row-reverse;
+  align-items: flex-end;
+}
+
+/* 用户头像上移约 0.7 个头像高度，避免过于贴底 */
+.chat-message--user .chat-message__avatar {
+  margin-bottom: 18px;
+}
+
+/* 头像 */
+.chat-message__avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+/* 消息主体 */
+.chat-message__body {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+}
+
+.chat-message--user .chat-message__body {
+  align-items: flex-end;
+}
+
+.chat-message--assistant .chat-message__body {
+  align-items: flex-start;
+}
+
+/* 多模型回答时消息体占满宽度 */
+.chat-message__body--multi {
+  max-width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 气泡 */
+.chat-message__bubble {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+  word-break: break-word;
+}
+
+.chat-message--user .chat-message__bubble {
+  white-space: pre-wrap;
+  background: var(--bubble-user);
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message--assistant .chat-message__bubble {
+  background: var(--bubble-assistant);
+  border-radius: var(--bubble-ai-radius);
+}
+
+/* 消息文本 */
+.chat-message__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* 时间戳 */
+.chat-message__time {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ===== 文件附件展示 ===== */
+
+.chat-message__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* 无文本时附件不需要底部间距 */
+.chat-message__attachments:last-child {
+  margin-bottom: 0;
+}
+
+/* 单个附件项 */
+.chat-message__attach-item {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* 图片附件 */
+.chat-message__attach-image img {
+  display: block;
+  max-width: 220px;
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.chat-message__attach-image img:hover {
+  transform: scale(1.03);
+}
+
+/* 音频附件 */
+.chat-message__attach-audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  max-width: 320px;
+}
+
+.chat-message__audio-player {
+  height: 32px;
+  max-width: 200px;
+}
+
+/* 文档 / 其他附件 */
+.chat-message__attach-doc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  max-width: 260px;
+}
+
+.chat-message__attach-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.chat-message__attach-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-message__attach-name {
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-message__attach-size {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* Tavily 网络搜索使用标记 */
+.chat-message__tavily-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Exa 网络搜索使用标记 */
+.chat-message__exa-badge {
+  display: inline-block;
+  margin-top: 6px;
+  margin-left: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Firecrawl 网络搜索使用标记 */
+.chat-message__firecrawl-badge {
+  display: inline-block;
+  margin-top: 6px;
+  margin-left: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* MinerU 文档解析使用标记 */
+.chat-message__mineru-badge {
+  display: inline-block;
+  margin-top: 6px;
+  margin-left: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #1971c2;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.chat-message__playwright-badge {
+  display: inline-block;
+  margin-top: 6px;
+  margin-left: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #7048e8;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* ===== 用户消息删除按钮 ===== */
+
+.chat-message__bubble {
+  position: relative;
+}
+
+.chat-message__delete-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px var(--glass-shadow);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 2;
+}
+
+.chat-message--user .chat-message__bubble:hover .chat-message__delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.chat-message__delete-btn:hover {
+  background: rgba(255, 80, 80, 0.15);
+  border-color: rgba(255, 80, 80, 0.4);
+  transform: scale(1.15);
+}

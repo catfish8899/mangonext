@@ -1,0 +1,92 @@
+# ========================
+# Node.js / npm / 前端构建
+# ========================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ========================
+# Rust / Cargo / Tauri
+# ========================
+src-tauri/target/
+src-tauri/gen/schemas
+
+# ========================
+# Playwright MCP 运行时产物
+# ========================
+.playwright-mcp/
+test-results/
+playwright-report/
+
+# ========================
+# Python Sidecar
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+sidecar/venv/
+sidecar/.venv/
+sidecar/env/
+*.egg-info/
+*.egg
+.eggs/
+build/
+*.whl
+
+# ========================
+# 运行时数据（用户对话与持久化文件）
+# ========================
+data/
+*.db
+*.sqlite
+
+# ========================
+# 环境变量与密钥
+# ========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ========================
+# Windows 系统文件
+# ========================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.msi
+*.exe
+*.cab
+*.lnk
+
+# ========================
+# 编辑器 / IDE
+# ========================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+*~
+.DS_Store

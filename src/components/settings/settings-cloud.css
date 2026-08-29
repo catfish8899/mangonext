@@ -1,0 +1,233 @@
+/* ===== 云端模型管理区域 ===== */
+
+/* 新建/编辑表单 */
+.cloud-form {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  margin-bottom: 16px;
+}
+
+.cloud-form__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.cloud-form__field {
+  margin-bottom: 12px;
+}
+
+.cloud-form__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.cloud-form__input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+.cloud-form__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.cloud-form__error {
+  display: block;
+  font-size: 11px;
+  color: #ef4444;
+  margin-bottom: 10px;
+}
+
+.cloud-form__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* 连接测试结果 */
+.cloud-test-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cloud-test-result--success {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #22c55e;
+}
+
+.cloud-test-result--fail {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.cloud-test-result__icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.cloud-test-result__msg {
+  line-height: 1.4;
+}
+
+/* 云端模型列表 */
+.cloud-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cloud-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cloud-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+.cloud-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cloud-item__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cloud-item__url {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cloud-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.cloud-item__badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--bubble-user);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 多模型输入行 */
+.cloud-models-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cloud-model-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cloud-model-row .cloud-form__input {
+  flex: 1;
+}
+
+.cloud-model-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.cloud-model-remove:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.1);
+}
+
+.cloud-model-add-btn {
+  margin-top: 8px;
+  padding: 5px 12px;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cloud-model-add-btn:hover {
+  border-color: var(--accent);
+  background: var(--bubble-user);
+}
+
+/* 供应商卡片内模型标签 */
+.cloud-item__models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.cloud-item__model-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bubble-user);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+}

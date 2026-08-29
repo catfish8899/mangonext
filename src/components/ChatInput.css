@@ -1,0 +1,582 @@
+/* ===== 输入区样式 ===== */
+
+.chat-input {
+  padding: 12px 20px 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-border);
+  position: relative;
+}
+
+/* 模型选择器行 */
+.chat-input__model-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 800px;
+  margin: 0 auto 8px;
+}
+
+.chat-input__model-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* 模型槽位容器 */
+.chat-input__model-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 单个模型槽位 */
+.chat-input__model-slot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 移除槽位按钮 */
+.chat-input__slot-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  line-height: 1;
+}
+
+.chat-input__slot-remove:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.1);
+}
+
+/* 添加模型按钮 */
+.chat-input__slot-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.chat-input__slot-add:hover {
+  border-color: var(--accent);
+  background: var(--bubble-user);
+  transform: scale(1.05);
+}
+
+.chat-input__model-select {
+  flex: 1;
+  max-width: 260px;
+  padding: 5px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.chat-input__model-select:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.chat-input__model-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__model-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 角色选择下拉框 */
+.chat-input__persona-select {
+  max-width: 120px;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 11px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.chat-input__persona-select:hover {
+  border-color: var(--accent);
+}
+
+.chat-input__persona-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+  color: var(--text-primary);
+}
+
+/* 模型状态指示 */
+.chat-input__model-status {
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.chat-input__model-status--online {
+  color: #22c55e;
+}
+
+.chat-input__model-status--offline {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.chat-input__wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 8px 8px 8px 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 16px var(--glass-shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-input__wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bubble-user), 0 2px 16px var(--glass-shadow);
+}
+
+.chat-input__textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  max-height: 120px;
+  padding: 4px 0;
+}
+
+.chat-input__textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.chat-input__textarea:disabled {
+  opacity: 0.5;
+}
+
+/* 发送按钮 */
+.chat-input__send {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+}
+
+.chat-input__send:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.chat-input__send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.chat-input__send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== 附件预览区 ===== */
+
+.chat-input__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 800px;
+  margin: 0 auto 8px;
+  padding: 0 2px;
+}
+
+/* 单个附件预览卡片 */
+.chat-input__attach-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  max-width: 220px;
+  position: relative;
+  animation: msg-fade-in 0.2s ease-out;
+}
+
+/* 图片缩略图 */
+.chat-input__attach-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 非图片文件图标 */
+.chat-input__attach-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* 文件元信息 */
+.chat-input__attach-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-input__attach-name {
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-input__attach-size {
+  font-size: 10px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* 移除附件按钮 */
+.chat-input__attach-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.chat-input__attach-preview:hover .chat-input__attach-remove {
+  opacity: 1;
+}
+
+.chat-input__attach-remove:hover {
+  transform: scale(1.15);
+}
+
+/* 文件添加按钮（回形针图标） */
+.chat-input__attach-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.chat-input__attach-btn:hover:not(:disabled) {
+  color: var(--accent);
+  background: var(--bubble-user);
+  transform: scale(1.05);
+}
+
+.chat-input__attach-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.chat-input__attach-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 每个模型槽位内的 Tavily 网络搜索开关按钮 */
+.chat-input__tavily-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.chat-input__tavily-slot-btn:hover:not(:disabled) {
+  opacity: 0.7;
+  background: var(--bubble-user);
+  transform: scale(1.1);
+}
+
+.chat-input__tavily-slot-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-input__tavily-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Tavily 槽位开关激活状态 */
+.chat-input__tavily-slot-btn--active {
+  opacity: 1;
+  border-color: #1971c2;
+  background: var(--bubble-user);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__tavily-slot-btn--active:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--bubble-user);
+}
+
+/* ===== Exa 槽位搜索开关按钮 ===== */
+.chat-input__exa-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.chat-input__exa-slot-btn:hover:not(:disabled) {
+  opacity: 0.7;
+  background: var(--bubble-user);
+  transform: scale(1.1);
+}
+
+.chat-input__exa-slot-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-input__exa-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Exa 槽位开关激活状态 */
+.chat-input__exa-slot-btn--active {
+  opacity: 1;
+  border-color: #1971c2;
+  background: var(--bubble-user);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__exa-slot-btn--active:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--bubble-user);
+}
+
+/* Firecrawl 槽位开关按钮 */
+.chat-input__firecrawl-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.chat-input__firecrawl-slot-btn:hover:not(:disabled) {
+  opacity: 0.7;
+  background: var(--bubble-user);
+  transform: scale(1.1);
+}
+
+.chat-input__firecrawl-slot-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-input__firecrawl-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Firecrawl 槽位开关激活状态 */
+.chat-input__firecrawl-slot-btn--active {
+  opacity: 1;
+  border-color: #e8590c;
+  background: var(--bubble-user);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__firecrawl-slot-btn--active:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--bubble-user);
+}
+
+/* ===== MinerU 文档解析槽位开关按钮 ===== */
+.chat-input__mineru-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.chat-input__mineru-slot-btn:hover:not(:disabled) {
+  opacity: 0.7;
+  background: var(--bubble-user);
+  transform: scale(1.1);
+}
+
+.chat-input__mineru-slot-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-input__mineru-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* MinerU 槽位开关激活状态 */
+.chat-input__mineru-slot-btn--active {
+  opacity: 1;
+  border-color: #1971c2;
+  background: var(--bubble-user);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__mineru-slot-btn--active:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--bubble-user);
+}
+
+/* Playwright 槽位开关按钮 */
+.chat-input__playwright-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.15s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.chat-input__playwright-slot-btn:hover:not(:disabled) {
+  opacity: 0.7;
+  background: var(--bubble-user);
+  transform: scale(1.1);
+}
+
+.chat-input__playwright-slot-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.chat-input__playwright-slot-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Playwright 槽位开关激活状态 */
+.chat-input__playwright-slot-btn--active {
+  opacity: 1;
+  border-color: #7048e8;
+  background: var(--bubble-user);
+  box-shadow: 0 0 0 2px var(--bubble-user);
+}
+
+.chat-input__playwright-slot-btn--active:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--bubble-user);
+}

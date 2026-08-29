@@ -1,0 +1,102 @@
+/* ===== mangonext 全局样式 ===== */
+
+/* 浅色主题变量（三色：#ffffff 背景 / #f8f8f8 输入框 / #a1a1a1 按钮） */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f8f8;
+  --glass-bg: rgba(248, 248, 248, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.03);
+  --text-primary: #1a1a1a;
+  --text-secondary: #717171;
+  --accent: #a1a1a1;
+  --accent-hover: #8a8a8a;
+  --bubble-user: rgba(0, 0, 0, 0.035);
+  --bubble-assistant: rgba(248, 248, 248, 0.7);
+  --input-bg: #f8f8f8;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  /* AI 气泡统一圆角（单模型 & 多模型面板共用） */
+  --bubble-ai-radius: var(--radius-md);
+}
+
+/* 深色主题变量（三色：#171716 背景 / #1d1d1a 输入框 / #2adb5c 按钮） */
+[data-theme="dark"] {
+  --bg-primary: #171716;
+  --bg-secondary: #1d1d1a;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.2);
+  --text-primary: #e8e8e6;
+  --text-secondary: #8e8e8a;
+  --accent: #2adb5c;
+  --accent-hover: #24c452;
+  --bubble-user: rgba(42, 219, 92, 0.06);
+  --bubble-assistant: rgba(255, 255, 255, 0.04);
+  --input-bg: #1d1d1a;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+}
+
+/* 跟随系统深色 */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --bg-primary: #171716;
+    --bg-secondary: #1d1d1a;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: rgba(0, 0, 0, 0.2);
+    --text-primary: #e8e8e6;
+    --text-secondary: #8e8e8a;
+    --accent: #2adb5c;
+    --accent-hover: #24c452;
+    --bubble-user: rgba(42, 219, 92, 0.06);
+    --bubble-assistant: rgba(255, 255, 255, 0.04);
+    --input-bg: #1d1d1a;
+    --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 全局重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
